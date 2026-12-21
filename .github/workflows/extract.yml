@@ -1,0 +1,29 @@
+
+name: Extract Android Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          unzip -o AuraAlarm-Pro-GitHub.zip -d extracted
+          cp -a extracted/app_project/. .
+          rm -rf extracted
+          rm -f AuraAlarm-Pro-GitHub.zip
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Android project"
+          git push
